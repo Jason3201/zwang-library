@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "name": "Melbourne City Bookstore",
+    "location": "Melbourne",
+    "availableBooks": ["1984", "Animal Farm", "Pride and Prejudice"]
+  },
+  {
+    "id": 2,
+    "name": "Campus Library Store",
+    "location": "Clayton",
+    "availableBooks": ["Death on the Nile", "Sense and Sensibility"]
+  }
+]
