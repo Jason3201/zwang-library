@@ -1,7 +1,7 @@
 <script setup>
-import JsonDemo from './components/JSON.vue'
+import Form from './components/Form.vue'
 </script>
 
 <template>
-  <JsonDemo />
+  <Form />
 </template>
