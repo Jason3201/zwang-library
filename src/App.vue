@@ -1,7 +1,53 @@
+<template>
+  <div class="app-shell">
+    <header class="border-bottom bg-white">
+      <nav class="container py-3" aria-label="Main navigation">
+        <ul class="nav nav-pills justify-content-center align-items-center gap-1">
+          <li class="nav-item">
+            <RouterLink to="/" class="nav-link" active-class="active">Home (Week 5)</RouterLink>
+          </li>
+          <li class="nav-item">
+            <RouterLink to="/about" class="nav-link" active-class="active">About</RouterLink>
+          </li>
+          <li v-if="!isAuthenticated" class="nav-item">
+            <RouterLink to="/login" class="nav-link" active-class="active">Login</RouterLink>
+          </li>
+          <li v-else class="nav-item">
+            <button type="button" class="nav-link" @click="handleLogout">Logout</button>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <RouterView />
+  </div>
+</template>
+
 <script setup>
-import Form from './components/Form.vue'
+import { useRouter } from 'vue-router'
+import { isAuthenticated, logout } from './state/auth'
+
+const router = useRouter()
+
+const handleLogout = () => {
+  logout()
+  router.push('/login')
+}
 </script>
 
-<template>
-  <Form />
-</template>
+<style>
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: #ffffff;
+  color: #212529;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.nav-link {
+  border: 0;
+}
+</style>
