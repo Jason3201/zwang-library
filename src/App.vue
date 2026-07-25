@@ -15,6 +15,21 @@
           <li v-else class="nav-item">
             <button type="button" class="nav-link" @click="handleLogout">Logout</button>
           </li>
+          <li class="nav-item">
+            <RouterLink to="/FireRegister" class="nav-link" active-class="active">
+              Firebase Register
+            </RouterLink>
+          </li>
+          <li class="nav-item">
+            <RouterLink to="/FireLogin" class="nav-link" active-class="active">
+              Firebase Login
+            </RouterLink>
+          </li>
+          <li class="nav-item">
+            <RouterLink to="/FireLogout" class="nav-link" active-class="active">
+              Firebase Logout
+            </RouterLink>
+          </li>
         </ul>
       </nav>
     </header>
