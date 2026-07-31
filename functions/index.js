@@ -18,3 +18,49 @@ exports.countBooks = onRequest((req, res) => {
     }
   })
 })
+
+exports.findBookByIsbn = onRequest((req, res) => {
+  cors(req, res, async () => {
+    const rawIsbn = typeof req.query.isbn === 'string'
+      ? req.query.isbn.trim()
+      : ''
+
+    if (!/^\d+$/.test(rawIsbn)) {
+      res.status(400).send({ error: 'A valid ISBN is required' })
+      return
+    }
+
+    const isbn = Number(rawIsbn)
+
+    if (!Number.isSafeInteger(isbn) || isbn <= 0) {
+      res.status(400).send({ error: 'A valid ISBN is required' })
+      return
+    }
+
+    try {
+      const snapshot = await admin
+        .firestore()
+        .collection('books')
+        .where('isbn', '==', isbn)
+        .limit(1)
+        .get()
+
+      if (snapshot.empty) {
+        res.status(404).send({ error: 'Book not found' })
+        return
+      }
+
+      const book = snapshot.docs[0].data()
+
+      res.status(200).send({
+        book: {
+          name: book.name,
+          isbn: book.isbn
+        }
+      })
+    } catch (error) {
+      console.error('Error finding book:', error.message)
+      res.status(500).send({ error: 'Error finding book' })
+    }
+  })
+})
