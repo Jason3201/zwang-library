@@ -1,13 +1,16 @@
 const { onRequest } = require('firebase-functions/v2/https')
-const admin = require('firebase-admin')
+const { initializeApp } = require('firebase-admin/app')
+const { getFirestore } = require('firebase-admin/firestore')
 const cors = require('cors')({ origin: true })
 
-admin.initializeApp()
+initializeApp()
+
+const db = getFirestore()
 
 exports.countBooks = onRequest((req, res) => {
   cors(req, res, async () => {
     try {
-      const booksCollection = admin.firestore().collection('books')
+      const booksCollection = db.collection('books')
       const snapshot = await booksCollection.get()
       const count = snapshot.size
 
@@ -38,8 +41,7 @@ exports.findBookByIsbn = onRequest((req, res) => {
     }
 
     try {
-      const snapshot = await admin
-        .firestore()
+      const snapshot = await db
         .collection('books')
         .where('isbn', '==', isbn)
         .limit(1)
