@@ -8,6 +8,8 @@ import FirebaseSigninView from '../views/FirebaseSigninView.vue'
 import FirebaseLogoutView from '../views/FirebaseLogoutView.vue'
 import AddBookView from '../views/AddBookView.vue'
 import GetBookCountView from '../views/GetBookCountView.vue'
+import WeatherView from '../views/WeatherView.vue'
+import CountBookAPI from '../views/CountBookAPI.vue'
 import { isAuthenticated } from '../state/auth'
 
 const router = createRouter({
@@ -58,6 +60,16 @@ const router = createRouter({
       path: '/GetBookCount',
       name: 'GetBookCount',
       component: GetBookCountView
+    },
+    {
+      path: '/WeatherCheck',
+      name: 'GetWeather',
+      component: WeatherView
+    },
+    {
+      path: '/GetAllBookAPI',
+      name: 'GetAllBookAPI',
+      component: CountBookAPI
     },
     {
       path: '/:pathMatch(.*)*',

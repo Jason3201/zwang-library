@@ -17,6 +17,16 @@
               Get Book Count
             </RouterLink>
           </li>
+          <li class="nav-item">
+            <RouterLink to="/WeatherCheck" class="nav-link" active-class="active">
+              Get Weather
+            </RouterLink>
+          </li>
+          <li class="nav-item">
+            <RouterLink to="/GetAllBookAPI" class="nav-link" active-class="active">
+              GetAllBookAPI
+            </RouterLink>
+          </li>
           <li v-if="!isAuthenticated" class="nav-item">
             <RouterLink to="/login" class="nav-link" active-class="active">Login</RouterLink>
           </li>
